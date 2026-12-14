@@ -11,8 +11,7 @@ void menuUtama(int &option){
 
         cout << "[1] Pengelolaan Programmer\n";
         cout << "[2] Pengelolaan Proyek\n";
-        cout << "[3] Pengelolaan Tugas\n";
-        cout << "[4] Summary\n";
+        cout << "[3] Summary\n";
         cout << "[0] Exit\n";
 
         cout << "Pilih menu: ";
@@ -29,29 +28,27 @@ void menuProgrammer() {
         cout << "  +---------------------------------------------+\n";
         cout << "\tMenu Pengelolaan Programmer\n";
         cout << "  +---------------------------------------------+\n";
-        cout << "  [1] Lihat Semua Programmer\n";
-        cout << "  [2] Tambah Programmer Baru\n";
-        cout << "  [3] Ubah Data Programmer\n";
-        cout << "  [4] Hapus Programmer\n";
+
+        tampilkan_programmer();
+
+        cout << "  [1] Tambah Programmer Baru\n";
+        cout << "  [2] Ubah Data Programmer\n";
+        cout << "  [3] Hapus Programmer\n";
         cout << "  [0] Kembali ke Menu Utama\n";
         cout << "  Masukan pilihan menu: ";
         cin >> option;
 
         switch(option){
-            //proses Read untuk menampilakn programmer
-            case 1: tampilkan_programmer();
-            break;
-            
             //proses Create untuk menambahkan programmer
-            case 2: tambahkan_programmer();
+            case 1: tambahkan_programmer();
             break;
 
             //proses update untuk mengedit programmer
-            case 3: edit_programmer();
+            case 2: edit_programmer();
             break;
 
             //proses Delete untuk menampilakn programmer
-            case 4: hapus_programmer(); 
+            case 3: hapus_programmer(); 
             break;
 
             //kembali ke menu utama
@@ -76,30 +73,27 @@ void menuProyek() {
         cout << "\tMenu Pengelolaan Proyek\n";
         cout << "  +---------------------------------------------+\n";
         
-        cout << "  [1] Lihat Semua Proyek\n";
-        cout << "  [2] Tambah Proyek Baru \n";
-        cout << "  [3] Ubah Data Proyek\n";
-        cout << "  [4] Hapus Proyek\n";
+        tampilkan_proyek();
+
+        cout << "  [1] Tambah Proyek Baru \n";
+        cout << "  [2] Ubah Data Proyek\n";
+        cout << "  [3] Hapus Proyek\n";
         cout << "  [0] Kembali ke Menu Utama\n";
         
         cout << "  Masukan pilihan menu: ";
         cin >> option;
         
         switch(option){
-            //proses Read untuk menampilakn programmer
-            case 1: tampilkan_proyek();
-            break;
-            
             //proses Create untuk menambahkan programmer
-            case 2: tambahkan_proyek();
+            case 1: tambahkan_proyek();
             break;
 
             //proses update untuk mengedit programmer
-            case 3: edit_proyek();
+            case 2: edit_proyek();
             break;
 
             //proses Delete untuk menampilakn programmer
-            case 4: hapus_proyek(); 
+            case 3: hapus_proyek(); 
             break;
 
             //kembali ke menu utama
@@ -114,56 +108,9 @@ void menuProyek() {
     }
 }
 
-//Tampilan Menu Pengelolaan Tugas
-void menuTugas() {
-    int option = -1;
-    while (option != 0) {
-        cout << "\033[2J\033[1;1H"; //ANSI clear screen dan pindah kursor ke atas
-        cout << "  +---------------------------------------------+\n";
-        cout << "\tMenu Pengelolaan Tugas pada Proyek\n";
-        cout << "  +---------------------------------------------+\n";
-
-        cout << "  Proyek yang tersedia saat ini :\n";
-        cout << "  1. ...\n"; 
-
-        cout << "  [1] Lihat Semua Tugas\n";
-        cout << "  [2] Tambah Tugas Baru \n";
-        cout << "  [3] Ubah Data Tugas\n";
-        cout << "  [4] Hapus Tugask\n";
-        cout << "  [0] Kembali ke Menu Utama\n";
-        
-        cout << "  Masukan pilihan menu: ";
-        cin >> option;
-
-        switch(option){
-            //proses Read untuk menampilakn programmer
-            case 1: tampilkan_tugas();
-            break;
-            
-            //proses Create untuk menambahkan programmer
-            case 2: tambahkan_tugas();
-            break;
-
-            //proses update untuk mengedit programmer
-            case 3: edit_tugas();
-            break;
-
-            //proses Delete untuk menampilakn programmer
-            case 4: hapus_tugas(); 
-            break;
-
-            //kembali ke menu utama
-            case 0:  
-            break;
-            
-            default: cout << "Tidak ada pilihan di Menu";
-            break;
-        }
-    }
-}
-
 //Menampilan ringkasan dari proyek dan Programmer yang bekerja
 void showSummary(){
+    char y;
     cout << "\033[2J\033[1;1H"; //ANSI clear screen dan pindah kursor ke atas
     cout << "+---------------------------------------------+\n";
     cout << "   Summary/Ringkasan Proyek dan Programmer\n";
@@ -173,16 +120,15 @@ void showSummary(){
 
     cout << "Tabel disini ...\n";
 
-    cout << "\nTekan Enter untuk menutup Summary/Ringkasan ...";
-    cin.ignore(10000, '\n');
-    cin.get();
+    cout << "\nKetik y kemudian enter untuk menutup Summary/Ringkasan ... ";
+    cin >> y;
 }
+
+
 
 void showInfoInMenu(){
     cout << "+-----------------------------------------------------+\n";
     cout << "|  ID  |  NAMA PROYEK  |  DEADLINE  | TIM |  PROGRESS |\n";
-    cout << "+-----------------------------------------------------+\n";
-    cout << "|\n";
     cout << "+-----------------------------------------------------+\n";
     cout << "|\n";
     cout << "+-----------------------------------------------------+\n";

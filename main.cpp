@@ -17,12 +17,8 @@ int main(){
             case 2: menuProyek();
             break;
 
-            //Pengelolaan Tugas tiap Proyek
-            case 3: menuTugas();
-            break;
-
             //summary keseluruhan
-            case 4: showSummary();
+            case 3: showSummary();
             break;
 
             //Exit aplikasi
