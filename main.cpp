@@ -2,6 +2,11 @@
 using namespace std;
 
 int main(){
+    listProgrammer daftarProgrammer;
+    listProyek daftarProyek;
+    CreateListProgrammer(daftarProgrammer);
+    CreateListProyek(daftarProyek);
+    
     int option;
     bool exit = false;
 
@@ -10,7 +15,7 @@ int main(){
 
         switch(option){
             //Pengelolaan Programmer
-            case 1: menuProgrammer(); 
+            case 1: menuProgrammer(daftarProgrammer); 
             break;
 
             //Pengelolaan Proyek

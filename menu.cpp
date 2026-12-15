@@ -20,7 +20,7 @@ void menuUtama(int &option){
 }
 
 //Tampilan Menu Pengelolaan Programmer
-void menuProgrammer() {
+void menuProgrammer(listProgrammer &daftarProgrammer) {
     int option = -1;
 
     while (option != 0) {
@@ -29,8 +29,8 @@ void menuProgrammer() {
         cout << "\tMenu Pengelolaan Programmer\n";
         cout << "  +---------------------------------------------+\n";
 
-        tampilkan_programmer();
-
+        tampilkan_programmer(daftarProgrammer);
+        cout << "\n";
         cout << "  [1] Tambah Programmer Baru\n";
         cout << "  [2] Ubah Data Programmer\n";
         cout << "  [3] Hapus Programmer\n";
@@ -40,7 +40,7 @@ void menuProgrammer() {
 
         switch(option){
             //proses Create untuk menambahkan programmer
-            case 1: tambahkan_programmer();
+            case 1: tambahkan_programmer(daftarProgrammer);
             break;
 
             //proses update untuk mengedit programmer
@@ -134,8 +134,8 @@ void showInfoInMenu(){
     cout << "+-----------------------------------------------------+\n";
 }
 
-void showInCRUD(){
-    cout << "!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!\n";
-    cout << "NAMA CRUD INI TEMPLATE" <<"\n";
-    cout << "!+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!\n";
+void showInCRUD(string namaMenuTemplate){
+    cout << "  !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!\n";
+    cout << "\t\t"<< namaMenuTemplate << "\n";
+    cout << "  !+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!\n";
 }

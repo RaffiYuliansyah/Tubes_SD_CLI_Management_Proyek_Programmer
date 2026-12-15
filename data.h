@@ -2,6 +2,7 @@
 #define DATA
 
 #include <iostream>
+#include <string>
 using namespace std;
 
 //Struktur data MLL SLL BST Pointer
@@ -36,18 +37,21 @@ struct proyek{
 
 struct listProgrammer{
     address_programmer first;
+    address_programmer last;
 };
 
 struct listProyek{
     address_proyek first;
+    address_proyek last;
 };
 
 //Fungsi Prosedur Menu
 void menuUtama(int &option);
-void menuProgrammer();
+void menuProgrammer(listProgrammer &daftarProgrammer);
 void menuProyek();
 void showSummary();
 void showInfoInMenu();
+void showInCRUD(string namaMenuTemplate);
 
 //Fungsi untuk struktur data Programmer
 /********* Pengecekan List Kosong ***********/
@@ -59,19 +63,21 @@ void CreateListProgrammer(listProgrammer &LProgrammer);
 void CreateListProyek(listProyek &LProyek);
 
 /********* Manajemen Memori *********/
-address_programmer alokasiIsiProgrammer(programmer isiProgrmmer);
-address_proyek alokasiAnakIsiProyek(proyek isiProyek);
+address_programmer alokasiIsiProgrammer(infoProgrammer isiProgrammer);
+address_proyek alokasiIsiProyek(proyek isiProyek);
 void dealokasiProgrammer(address_programmer PProgrammer);
 void dealokasiProyek(address_proyek PProyek);
 
 /********* Penambahan Elemen **********/
-void insertLastProrammer(listProgrammer &L, address_programmer P);
-void insertLastAnak(listProyek &L, address_proyek P);
+void insertLastProgrammer(listProgrammer &LProgrammer, address_programmer PProgrammer);
+void insertLastAnak(listProyek &LProyek, address_proyek PProyek);
+
+void printProgrammer(listProgrammer LProgrammer);
 
 
 //Fungsi Prosedur CRUD Pengelolaan Programmer
-void tampilkan_programmer(); //Read
-void tambahkan_programmer(); //Create
+void tampilkan_programmer(listProgrammer LProgrammer); //Read
+void tambahkan_programmer(listProgrammer &LProgrammer); //Create
 void edit_programmer(); //Update
 void hapus_programmer(); //Delete
 
